@@ -1,0 +1,13 @@
+ python sort_xlsx.py unsorted.xlsx sorted_output.xlsx
+
+ python merge_sort_xlsx.py unsorted.xlsx sorted_output_merge.xlsx         
+
+ python merge_sort_multitype.py dataset_pure.xlsx sorted_multitype.xlsx 
+
+ python merge_sort_multitype.py dataset_pure.xlsx sorted_multitype.xlsx 1  
+
+ conda create --name pdcenv python    
+
+ pip install mpi4py pandas openpyxl  
+
+  mpiexec -n 4 python mpi_merge_sort_multitype.py dataset_pure.xlsx sorted_mpi.xlsx 1

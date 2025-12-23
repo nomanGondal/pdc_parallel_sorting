@@ -3,27 +3,27 @@
 import sys
 import pandas as pd
 import time
-#python built in sorting algorithm .
+
 
 def read_numbers_from_excel(path):
-    # Read whole sheet (works even agar column name na ho)
+  
     df = pd.read_excel(path, header=None, engine='openpyxl')
-    # Flatten all cells to 1D list and drop NaN
+  
     vals = df.values.ravel()
     nums = []
     for v in vals:
         if pd.isna(v):
             continue
         try:
-            # convert to int if possible (handles floats like 12.0)
+           
             nums.append(int(v))
         except:
-            # ignore non-numeric cells
+            
             pass
     return nums
 
 def write_numbers_to_excel(nums, out_path):
-    # Write as single column
+   
     out_df = pd.DataFrame({'sorted_numbers': nums})
     out_df.to_excel(out_path, index=False, engine='openpyxl')
 
@@ -45,14 +45,14 @@ def main():
         print("No numeric data found. Exiting.")
         return
 
-    # Sequential sort (single core)
+    
     print("Sorting sequentially (single core)...")
     start = time.perf_counter()
     sorted_nums = sorted(numbers)
     sort_time = time.perf_counter() - start
     print(f"Sorting done  (time: {sort_time:.3f} s)")
 
-    # Optional check: ensure sorted
+   
     assert all(sorted_nums[i] <= sorted_nums[i+1] for i in range(len(sorted_nums)-1)), "Sort failed!"
 
     print("Writing sorted numbers to:", out_file)

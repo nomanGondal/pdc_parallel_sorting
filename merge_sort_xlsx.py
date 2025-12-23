@@ -4,7 +4,7 @@ import sys
 import pandas as pd
 import time
 
-# Merge Sort Algorithm 
+
 def merge_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -16,7 +16,7 @@ def merge_sort(arr):
 def merge(left, right):
     result = []
     i = j = 0
-    # Merge the two sorted lists
+   
     while i < len(left) and j < len(right):
         if left[i] <= right[j]:
             result.append(left[i])
@@ -24,23 +24,23 @@ def merge(left, right):
         else:
             result.append(right[j])
             j += 1
-    # Append remaining elements
+ 
     result.extend(left[i:])
     result.extend(right[j:])
     return result
 
-#  Read Excel 
+
 def read_numbers_from_excel(path):
     df = pd.read_excel(path, header=None, engine='openpyxl')
-    nums = df[0].dropna().astype(int).tolist()  # only first column
+    nums = df[0].dropna().astype(int).tolist()  
     return nums
 
-# Write Excel 
+
 def write_numbers_to_excel(nums, out_path):
     out_df = pd.DataFrame({'sorted_numbers': nums})
     out_df.to_excel(out_path, index=False, engine='openpyxl')
 
-# Main 
+ 
 def main():
     if len(sys.argv) < 3:
         print("Usage: python merge_sort_xlsx.py input.xlsx output.xlsx")

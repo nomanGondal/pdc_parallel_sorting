@@ -2,11 +2,12 @@ from mpi4py import MPI
 import pandas as pd
 import numpy as np
 import sys
+
 import time
 
 comm = MPI.COMM_WORLD
 rank = comm.Get_rank()
-size = comm.Get_size()  # number of processes
+size = comm.Get_size()  
 
 def merge_sort(arr):
     if len(arr) <= 1:
@@ -30,7 +31,7 @@ def merge(left, right):
     result.extend(right[j:])
     return result
 
-# Master process
+
 if rank == 0:
     if len(sys.argv) < 4:
         print("Usage: mpiexec -n <num_processes> python mpi_merge_sort_multitype.py input.xlsx output.xlsx column_index")
@@ -53,21 +54,21 @@ if rank == 0:
     
     numbers = col_to_sort.tolist()
 
-    # Split data for processes
+    
     chunks = np.array_split(numbers, size)
 else:
     chunks = None
 
-# Scatter chunks to all processes
+
 chunk = comm.scatter(chunks, root=0)
 
-# Each process sorts its chunk sequentially
+
 sorted_chunk = merge_sort(chunk.tolist())
 
-# Gather sorted chunks back to master
+
 gathered_chunks = comm.gather(sorted_chunk, root=0)
 
-# Master merges all sorted chunks
+
 if rank == 0:
     while len(gathered_chunks) > 1:
         merged = []
@@ -79,7 +80,7 @@ if rank == 0:
         gathered_chunks = merged
     sorted_numbers = gathered_chunks[0]
 
-    # Replace column in dataframe and write
+  
     df.iloc[:, col_index] = sorted_numbers
     print("Writing sorted Excel file:", out_file)
     start = time.perf_counter()

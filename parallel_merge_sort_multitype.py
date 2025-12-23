@@ -1,10 +1,10 @@
-# Usage: python parallel_merge_sort_multitype.py input.xlsx output.xlsx column_index
+# runer command python parallel_merge_sort_multitype.py fingerprints_with_names.xlsx sortfingerprintss.xlsx 0
 import sys
 import pandas as pd
 import time
 from multiprocessing import Pool, cpu_count
 
-# Merge Sort 
+
 def merge_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -27,22 +27,20 @@ def merge(left, right):
     result.extend(right[j:])
     return result
 
-# Function for multiprocessing 
+
 def parallel_merge_sort(arr):
     n_cores = cpu_count()
     size = len(arr)
-    if size < n_cores*2:  # if dataset small, run sequential
+    if size < n_cores*2:  
         return merge_sort(arr)
 
-    # Split array into chunks
     chunk_size = (size + n_cores - 1) // n_cores  # ceil division
     chunks = [arr[i*chunk_size : (i+1)*chunk_size] for i in range(n_cores)]
 
-    # Create pool and sort chunks in parallel
     with Pool(processes=n_cores) as pool:
         sorted_chunks = pool.map(merge_sort, chunks)
 
-    # Merge all sorted chunks sequentially
+
     while len(sorted_chunks) > 1:
         merged_chunks = []
         for i in range(0, len(sorted_chunks), 2):
@@ -54,7 +52,7 @@ def parallel_merge_sort(arr):
 
     return sorted_chunks[0]
 
-#  Main 
+
 def main():
     if len(sys.argv) < 4:
         print("Usage: python parallel_merge_sort_multitype.py input.xlsx output.xlsx column_index")
@@ -70,7 +68,7 @@ def main():
     read_time = time.perf_counter() - start
     print(f"Read {len(df)} rows  (time: {read_time:.3f} s)")
 
-    # Extract numeric column to sort
+    
     try:
         col_to_sort = df.iloc[:, col_index]
     except IndexError:
@@ -89,7 +87,7 @@ def main():
     sort_time = time.perf_counter() - start
     print(f"Sorting done (time: {sort_time:.3f} s)")
 
-    # Replace column in original dataframe
+  
     df.iloc[:, col_index] = sorted_numbers
 
     print("Writing sorted Excel file:", out_file)

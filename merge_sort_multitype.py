@@ -1,6 +1,3 @@
-# Usage: python merge_sort_multitype.py input.xlsx output.xlsx column_index
-# column_index starts from 0 (0=first column, 1=second column,...)
-
 import sys
 import pandas as pd
 import time
@@ -28,7 +25,7 @@ def merge(left, right):
     result.extend(right[j:])
     return result
 
-# Main
+
 def main():
     if len(sys.argv) < 4:
         print("Usage: python merge_sort_multitype.py input.xlsx output.xlsx column_index")
@@ -44,14 +41,14 @@ def main():
     read_time = time.perf_counter() - start
     print(f"Read {len(df)} rows  (time: {read_time:.3f} s)")
 
-    # Extract the column to sort
+    
     try:
         col_to_sort = df.iloc[:, col_index]
     except IndexError:
         print("Error: Column index out of range!")
         return
 
-    # Check numeric
+    
     if not pd.api.types.is_numeric_dtype(col_to_sort):
         print("Error: Selected column is not numeric! Merge Sort supports numeric sorting only.")
         return
@@ -64,7 +61,7 @@ def main():
     sort_time = time.perf_counter() - start
     print(f"Sorting done (time: {sort_time:.3f} s)")
 
-    # Replace the column in original dataframe
+
     df.iloc[:, col_index] = sorted_numbers
 
     print("Writing sorted Excel file:", out_file)

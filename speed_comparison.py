@@ -3,7 +3,7 @@ import time
 from multiprocessing import Pool, cpu_count
 import matplotlib.pyplot as plt
 
-# ---------- Merge Sort ----------
+
 def merge_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -26,7 +26,6 @@ def merge(left, right):
     result.extend(right[j:])
     return result
 
-# ---------- Multiprocessing Merge Sort ----------
 def parallel_merge_sort(arr):
     n_cores = 4
     size = len(arr)
@@ -44,23 +43,23 @@ def parallel_merge_sort(arr):
         sorted_chunks = merged_chunks
     return sorted_chunks[0]
 
-# ---------- Main ----------
+
 df = pd.read_excel("dataset_pure.xlsx", engine='openpyxl')
 numbers = df.iloc[:,1].tolist()
 
 times = {}
 
-# Sequential
+
 start = time.perf_counter()
 sorted_seq = merge_sort(numbers)
 times['Sequential'] = time.perf_counter() - start
 
-# Multiprocessing
+
 start = time.perf_counter()
 sorted_mp = parallel_merge_sort(numbers)
 times['Multiprocessing (4 cores)'] = time.perf_counter() - start
 
-# Plot
+
 plt.bar(times.keys(), times.values(), color=['skyblue','orange'])
 plt.ylabel("Time (s)")
 plt.title("Sorting Speed Comparison")
